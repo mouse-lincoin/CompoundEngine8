@@ -1,0 +1,67 @@
+# Compound Engine 8 (CE8) - Project Rules & Philosophy
+
+## 1. Core Mission & Tone
+- **Project Goal**: Build a Berkshire-style compounding SaaS for individual investors.
+- **Investment Philosophy**: Long-termism, Economic Moat, Margin of Safety, and Uninterrupted Compounding.
+- **App Tone**: Professional, trustworthy, minimalist, and data-driven. Avoid "get-rich-quick" or "trading-room" aesthetics.
+
+## 2. Tech Stack Preferences
+- **Frontend**: Vue 3, Vite, TypeScript, Tailwind CSS.
+- **UI Components**: Ant Design Vue.
+- **State Management**: Pinia.
+- **HTTP Client**: Axios (or native fetch for simple cases).
+- **Database**: Prisma with PostgreSQL (Supabase).
+- **Charts**: ECharts.
+- **Date Library**: dayjs.
+- **i18n**: Vue I18n (for multi-language). Chinese-only for MVP.
+- **Testing**: Vitest + Vue Test Utils.
+
+## 3. Financial Logic Constraints (Crucial)
+- **Compounding Formula**: Always use `A = P(1 + r/n)^nt` as the base.
+- **The "No-Interruption" Rule**: Any calculation showing withdrawals must include a "Visual Opportunity Cost" (how much compounding was lost).
+- **Moat Metrics**: Prioritize ROE (Return on Equity), FCF (Free Cash Flow), and Gross Margin stability over stock price volatility.
+- **Valuation**: Focus on DCF (Discounted Cash Flow) and Graham's Margin of Safety. Avoid RSI, MACD, or day-trading indicators.
+
+## 4. Code Quality & Structure
+- **Directory Structure**: Strictly follow Vue (Vite) project structure:
+  ```
+  src/
+  ├── api/          # API calls & services
+  ├── views/        # Page-level components
+  ├── components/   # Reusable UI components
+  ├── composables/  # Composition API logic
+  ├── lib/          # Utilities & calculations
+  ├── stores/       # Pinia stores
+  ├── types/        # TypeScript type definitions
+  └── router/
+  ```
+- **Component Pattern**: Use Composition API with `<script setup>` and SFCs. Prefer composables for reusable logic.
+- **Algorithm Location**: All financial logic must reside in `@/lib/calculations/`. Do not hardcode math in UI components.
+- **Naming Convention**:
+  - Use `engine` for core logic.
+  - Use `moat` for stock analysis features.
+  - Use `snowball` for user growth/portfolio tracking.
+- **Linting & Formatting**: ESLint + Prettier. TypeScript strict mode enabled.
+- **Testing**: Use Vitest for unit tests. Cover critical financial calculations in `@/lib/calculations/`.
+- **Number & Date Formatting**: Use `Intl.NumberFormat` or a shared formatter for amounts, percentages, and large numbers. Default currency: CNY (人民币). Use dayjs for all date handling. Centralize formatters in `@/lib/format/`.
+- **Performance & Routing**: Use lazy loading for Vue Router: `component: () => import('@/views/...')`. Split large views to reduce initial bundle size.
+
+## 5. UI/UX Principles
+- **Color Palette**: Deep Forest Green (#064E3B), Rich Navy, and Slate Gray (Classic Berkshire vibes).
+- **Ant Design Theme**: Customize via ConfigProvider or CSS variables to align with project palette. Avoid default blue dominance.
+- **Dashboard Layout**: Focus on "Intrinsic Value" growth charts rather than "Daily P&L" flashing red/green.
+- **Accessibility**: Clean typography (Inter or Serif for a classic feel).
+- **Financial Disclaimer**: Display "本产品不构成投资建议" (or equivalent) in footer or key pages. Required for compliance.
+
+## 6. API & Data Layer
+- **API Style**: REST (or tRPC if preferred). Document clearly.
+- **Backend**: Supabase for auth + database. Add BFF/API routes if business logic needs server-side isolation.
+- **Error Handling**: Use Axios interceptors for unified API error handling. Map error codes to user-friendly messages. Never expose raw error details or stack traces to users.
+
+## 7. Security & Privacy
+- **Sensitive Data**: Portfolio holdings, returns, and user financial data must not be logged or exposed in client-side errors.
+- **Storage**: Prefer server-side storage for financial data. Avoid storing sensitive values in localStorage without encryption.
+
+## 8. Interaction Prompt Instructions
+- When I ask to "add a new stock feature", always verify if it fits the "Moat" criteria.
+- When generating UI, ensure it looks like a "Wealth Management Engine" not a "Crypto Exchange".
