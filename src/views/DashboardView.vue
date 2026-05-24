@@ -9,6 +9,10 @@ const demoResult = compound({
   periodsPerYear: 12,
   years: 10,
 })
+
+function formatStatisticValue({ value }: { value: number | string }) {
+  return formatCurrency(Number(value))
+}
 </script>
 
 <template>
@@ -27,12 +31,12 @@ const demoResult = compound({
           <Statistic
             title="终值"
             :value="demoResult.finalAmount"
-            :formatter="(val: number) => formatCurrency(val)"
+            :formatter="formatStatisticValue"
           />
           <Statistic
             title="累计收益"
             :value="demoResult.totalInterest"
-            :formatter="(val: number) => formatCurrency(val)"
+            :formatter="formatStatisticValue"
             class="mt-4"
           />
         </Card>
