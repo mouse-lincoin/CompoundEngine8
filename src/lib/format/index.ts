@@ -26,7 +26,7 @@ export function formatPercent(value: number): string {
   return PERCENT_FORMATTER.format(value)
 }
 
-export function formatNumber(value: number, decimals = 2): string {
+export function formatNumber(value: number): string {
   return NUMBER_FORMATTER.format(value)
 }
 

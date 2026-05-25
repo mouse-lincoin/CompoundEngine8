@@ -15,6 +15,7 @@ node_modules
 dist
 dist-ssr
 *.local
+node_modules/.tmp
 *.tsbuildinfo
 vite.config.js
 

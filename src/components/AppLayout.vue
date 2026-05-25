@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Layout, Menu } from 'ant-design-vue'
+import type { MenuProps } from 'ant-design-vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
@@ -14,8 +15,8 @@ const menuItems = [
   { key: '/moat', label: t('nav.moat') },
 ]
 
-function handleMenuSelect({ key }: { key: string }) {
-  router.push(key)
+const handleMenuSelect: MenuProps['onSelect'] = (info) => {
+  router.push(String(info.key))
 }
 </script>
 
@@ -26,7 +27,7 @@ function handleMenuSelect({ key }: { key: string }) {
         {{ t('app.title') }}
       </div>
       <Menu
-        v-model:selectedKeys="[route.path]"
+        :selected-keys="[route.path]"
         mode="horizontal"
         theme="dark"
         :items="menuItems"

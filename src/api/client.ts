@@ -23,10 +23,11 @@ function getErrorMessage(error: AxiosError): string {
     if (data.message) return data.message
     if (data.error) return data.error
   }
-  if (error.response?.status === 401) return '请先登录'
-  if (error.response?.status === 403) return '没有权限'
-  if (error.response?.status === 404) return '请求的资源不存在'
-  if (error.response?.status >= 500) return '服务器错误，请稍后重试'
+  const status = error.response?.status
+  if (status === 401) return '请先登录'
+  if (status === 403) return '没有权限'
+  if (status === 404) return '请求的资源不存在'
+  if (status !== undefined && status >= 500) return '服务器错误，请稍后重试'
   return error.message || '请求失败，请稍后重试'
 }
 
