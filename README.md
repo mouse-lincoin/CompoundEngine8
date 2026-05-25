@@ -17,8 +17,11 @@
 # 安装依赖
 npm install
 
-# 开发
+# 开发（本地访问 http://localhost:3000/CompoundEngine8/）
 npm run dev
+
+# 本地预览生产构建
+npm run preview
 
 # 构建
 npm run build
@@ -26,6 +29,16 @@ npm run build
 # 测试
 npm run test
 ```
+
+## 在线预览（GitHub Pages）
+
+合并到 `main` 后自动部署：
+
+**https://mouse-lincoin.github.io/CompoundEngine8/**
+
+首次启用需在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。
+
+自定义域名可在 Pages 设置中后续添加，无需改代码。
 
 ## 环境变量
 
